@@ -4,8 +4,8 @@
   "private": true,
   "description": "BlocksEstate.com: a static conceptual and acquisition landing page for Sohadot.",
   "scripts": {
-    "test": "node scripts/check-site.mjs",
-    "check": "node --check main.js && node scripts/check-site.mjs",
+    "test": "node scripts/check-site.mjs && node --test scripts/check-live.test.mjs",
+    "check": "node --check main.js && node --check scripts/check-live.mjs && npm test",
     "check:live": "node scripts/check-live.mjs"
   },
   "engines": {

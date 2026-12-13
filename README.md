@@ -49,8 +49,9 @@ No dependency installation is needed.
 origin host. Cloudflare DNS proxy is an optional security and CDN layer in front
 of that origin, not a replacement for the origin or a second deployment.**
 
-The live site currently responds directly from GitHub Pages, identifiable by
-its `x-github-request-id` header. GitHub Pages does not process `_headers`;
+The November 20 observation was consistent with GitHub Pages delivery; the
+`x-github-request-id` header alone cannot independently establish the current
+origin or whether delivery is direct. GitHub Pages does not process `_headers`;
 the checked-in file is a reference policy only and **does not apply security
 headers**. The November 20 live response lacked the four headers specified in
 that file. The Cloudflare edge must add these headers through **Response Header
@@ -79,12 +80,17 @@ All actual configuration changes must be made and validated in Cloudflare.
     npm run check:live -- --require-cloudflare-edge --require-security-headers
 
 The first command checks the public homepage and image, warning if any intended
-security header is absent. The second requires a Cloudflare proxy response
-(`CF-Ray`) **and** all intended security headers; use it after enabling the
-proxy. A custom Content-Security-Policy needs separate review and live testing.
+security header is absent on either response. The second requires a `CF-Ray`
+response header and all intended security headers on **both** routes; use it
+after enabling the proxy. A Ray ID indicates Cloudflare request handling, not
+proof of the configured origin. Independently verify the origin and DNS in the
+approved account before claiming the hosting architecture is verified. The check
+also rejects an empty or non-JPEG preview payload. It does not certify complete
+site security. A custom Content-Security-Policy needs separate review and live testing.
 Official guidance: [Cloudflare proxy status](https://developers.cloudflare.com/dns/proxy-status/),
 [Full (strict)](https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/full-strict/),
-[Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/).
+[Response Header Transform Rules](https://developers.cloudflare.com/rules/transform/response-header-modification/),
+[HTTP headers / Cf-Ray](https://developers.cloudflare.com/fundamentals/reference/http-headers/#cf-ray).
 
 ## Acquisition handling
 
